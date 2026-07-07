@@ -1,0 +1,5 @@
+@for (objective of objectives(); track objective.n) {
+  <div class="objective" [ngClass]="{ 'reached': objective.isReached }">
+    Produce number: {{ objective.n }}
+  </div>
+}

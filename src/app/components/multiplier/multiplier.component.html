@@ -1,0 +1,16 @@
+@for (operand of [].constructor(levelData().numberOfOperands); track $index) {
+  <div class="operand-container" (dragover)="onDragOver($event)" (drop)="onDrop($index)">
+    @if (operands()[$index]; as number) {
+      <app-number-block [block]="number!" />
+    }
+  </div>
+  @if (!$last) {
+    <div class="sign">&#10799;</div>
+  }
+}
+<div class="sign">=</div>
+<div class="result-container">
+  @if (result(); as result) {
+    <app-number-block [block]="result" />
+  }
+</div>

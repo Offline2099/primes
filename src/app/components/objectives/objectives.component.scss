@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 10px;
+  background-color: #222;
+}
+
+.objective {
+  &.reached {
+    color: green;
+  }
+}

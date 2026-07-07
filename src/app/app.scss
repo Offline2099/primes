@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.column {
+  width: 1000px;
+  background-color: #111;
+}
+
+button {
+  margin: 5px;
+  padding: 5px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #222;
+  color: #aaa;
+  cursor: pointer;
+}

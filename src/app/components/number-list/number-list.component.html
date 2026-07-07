@@ -1,0 +1,8 @@
+@for (number of list(); track number.n) {
+  <app-number-block
+    [block]="number"
+    [isDraggable]="number.isPrime"
+    (dragstart)="onDragStart(number)"
+    (dragend)="onDragEnd()"
+  />
+}
