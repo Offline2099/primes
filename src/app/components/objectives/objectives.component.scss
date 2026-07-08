@@ -1,15 +1,36 @@
+@use '../../../scss' as *;
+
 :host {
   display: flex;
   flex-direction: column;
-  width: 500px;
-  padding: 10px;
-  border: 1px solid #555;
-  border-radius: 10px;
-  background-color: #222;
+  width: 420px;
+  @include ui-panel($button-height: 30px, $button-turncated: 22px);
 }
 
 .objective {
+  transition: .3s;
+  .text {
+    display: inline-block;
+    width: 160px;
+  }
+  .check-mark {
+    display: inline-block;
+    margin-left: 5px;
+    transform: scale(0);
+    transition: .3s;
+  }
   &.reached {
     color: green;
+    .check-mark {
+      transform: scale(1);
+    }
+  }
+}
+
+.panel-button {
+  font-size: 20px;
+  animation: grow-vertical .3s;
+  & > * {
+    animation: fade-in .2s .3s both;
   }
 }

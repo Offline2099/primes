@@ -1,5 +1,15 @@
+<header class="panel-header">
+  <span>Level Objectives</span>
+</header>
+@if (allObjectivesReached()) {
+  <button type="button" class="panel-button" (click)="onNext()">
+    <span>Next Level</span>
+  </button>
+}
+
 @for (objective of objectives(); track objective.n) {
   <div class="objective" [ngClass]="{ 'reached': objective.isReached }">
-    Produce number: {{ objective.n }}
+    <span class="text">Produce number {{ objective.n }}</span>
+    <span class="check-mark">&#10004;</span>
   </div>
 }

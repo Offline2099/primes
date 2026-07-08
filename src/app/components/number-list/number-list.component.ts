@@ -1,10 +1,11 @@
 import { Component, input, model } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { NumberBlock } from '../../types/number-block.interface';
 import { NumberBlockComponent } from '../number-block/number-block.component';
 
 @Component({
   selector: 'app-number-list',
-  imports: [NumberBlockComponent],
+  imports: [NgClass, NumberBlockComponent],
   templateUrl: './number-list.component.html',
   styleUrl: './number-list.component.scss',
 })

@@ -1,0 +1,63 @@
+@use 'base' as *;
+
+@mixin ui-block($bg: $bg-normal) {
+  position: relative;
+  padding: 10px;
+  border: 1px solid $border-normal;
+  border-radius: 10px;
+  background-color: $bg;
+}
+
+$block-header-height: 26px;
+
+@mixin on-top-edge($height, $turncated) {
+  position: absolute;
+  top: calc(0px - $height / 2);
+  display: flex;
+  align-items: center;
+  height: $height;
+  padding: 0 calc($turncated + 5px);
+  clip-path: polygon(
+    0 50%,
+    $turncated 0,
+    calc(100% - $turncated) 0,
+    100% 50%,
+    calc(100% - $turncated) 100%,
+    $turncated 100%
+  );
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    background-color: $border-normal;
+    clip-path: inherit;
+  }
+  &:after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 1px;
+    background-color: $bg-normal;
+    clip-path: inherit;
+  }
+  & > * {
+    z-index: 1;
+  }
+}
+
+@mixin ui-panel($bg: $bg-normal, $button-height, $button-turncated) {
+  margin-top: calc($block-header-height / 2);
+  @include ui-block($bg);
+  & {
+    padding-top: calc($block-header-height / 2 + 10px);
+  }
+  .panel-header {
+    left: 20px;
+    @include on-top-edge($block-header-height, 20px);
+  }
+  .panel-button {
+    right: 15px;
+    @include on-top-edge($button-height, $button-turncated);
+  }
+}

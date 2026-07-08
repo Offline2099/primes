@@ -1,5 +1,6 @@
 @for (number of list(); track number.n) {
   <app-number-block
+    [ngClass]="{ 'no-grab': !number.isPrime }"
     [block]="number"
     [isDraggable]="number.isPrime"
     (dragstart)="onDragStart(number)"

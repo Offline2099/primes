@@ -1,3 +1,5 @@
+@use 'scss' as *;
+
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +8,21 @@
 
 body {
   min-width: 320px;
-  color: #aaa;
+  color: $text-normal;
   background-color: black;
-  user-select: none;
+  font-size: 16px;
+  font-family: 'Monda', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: antialiased;
+  text-rendering: optimizeLegibility;
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+button {
+  color: inherit;
+  border: none;
+  cursor: pointer;
 }

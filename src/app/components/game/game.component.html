@@ -1,0 +1,13 @@
+<h2>Level {{ level() }}</h2>
+@if (levelData(); as data) {
+  
+  <app-multiplier
+    [levelData]="data"
+    [dragged]="dragged()"
+    (calculation)="onCalculation($event)"
+  />
+  <div class="wrapper">
+    <app-number-list [list]="list" [(dragged)]="dragged" />
+    <app-objectives [objectives]="currentObjectives()" (next)="nextLevel()" />
+  </div>
+}

@@ -4,17 +4,3 @@
   gap: 5px;
   width: min-content;
 }
-
-.number-container {
-  padding: 5px;
-  background-color: #222;
-  color: #aaa;
-  text-align: center;
-  &.is-prime {
-    background-color: darkgreen;
-  }
-  &.is-locked {
-    pointer-events: none;
-    opacity: .5;
-  }
-}

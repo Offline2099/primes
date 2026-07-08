@@ -1,15 +1,11 @@
-<div class="column">
-  <h2>Level {{ level() }}</h2>
-  @if (levelData(); as data) {
-    @if (isLevelComplete) {
-      <button type="button" (click)="nextLevel()">Next Level</button>
-    }
-    <app-objectives [objectives]="currentObjectives()" />
-    <app-multiplier
-      [levelData]="data"
-      [dragged]="dragged()"
-      (calculation)="onCalculation($event)"
-    />
-    <app-number-list [list]="list" [(dragged)]="dragged" />
-  }
-</div>
+<header>
+  <h1>Prime Factorization Game</h1>
+</header>
+
+<main>
+  <app-game />
+</main>
+
+<footer>
+
+</footer>
