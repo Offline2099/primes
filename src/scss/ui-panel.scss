@@ -46,7 +46,7 @@ $block-header-height: 26px;
   }
 }
 
-@mixin ui-panel($bg: $bg-normal, $button-height, $button-turncated) {
+@mixin ui-panel($bg: $bg-normal) {
   margin-top: calc($block-header-height / 2);
   @include ui-block($bg);
   & {
@@ -58,6 +58,6 @@ $block-header-height: 26px;
   }
   .panel-button {
     right: 15px;
-    @include on-top-edge($button-height, $button-turncated);
+    @include on-top-edge(18px, 15px);
   }
 }

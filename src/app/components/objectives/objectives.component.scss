@@ -3,34 +3,27 @@
 :host {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   width: 420px;
-  @include ui-panel($button-height: 30px, $button-turncated: 22px);
+  @include ui-panel;
 }
 
 .objective {
+  color: $text-dark;
   transition: .3s;
-  .text {
-    display: inline-block;
-    width: 160px;
-  }
-  .check-mark {
-    display: inline-block;
-    margin-left: 5px;
-    transform: scale(0);
-    transition: .3s;
+  &.current {
+    color: $text-normal;
   }
   &.reached {
-    color: green;
-    .check-mark {
-      transform: scale(1);
-    }
+    color: $text-success;
   }
-}
-
-.panel-button {
-  font-size: 20px;
-  animation: grow-vertical .3s;
-  & > * {
-    animation: fade-in .2s .3s both;
+  .status {
+    display: inline-block;
+    width: 30px;
+    text-align: center;
+    & > * {
+      display: inline-block;
+      animation: grow .3s .2s both;
+    }
   }
 }

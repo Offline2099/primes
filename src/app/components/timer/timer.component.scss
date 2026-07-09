@@ -1,0 +1,19 @@
+@use '../../../scss' as *;
+
+:host {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  @include ui-panel;
+}
+
+.digit {
+  display: inline-block;
+  background-color: $bg-dark;
+  text-align: center;
+  width: 30px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 40px;
+  user-select: none;
+}

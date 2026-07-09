@@ -7,13 +7,13 @@
 
 @for (operand of operands(); track $index) {
   <div class="operand-container" (dragover)="onDragOver($event)" (drop)="onDrop($index)">
-    <ng-template
-      [ngTemplateOutlet]="numberBlock"
-      [ngTemplateOutletContext]="{
-        block: operand,
-        placeholder: hasOperands() ? 1 : null
-      }"
-    />
+    @if (operand.n > 1) {
+      <app-number-block class="no-grab clickable" [block]="operand" (click)="onOperandClick($index)" />
+    } @else {
+      @if (hasOperands()) {
+        <span class="placeholder">1</span>
+      }
+    }
   </div>
   @if (!$last) {
     <div class="sign">&#10799;</div>
@@ -21,18 +21,7 @@
 }
 <div class="sign">=</div>
 <div class="result-container">
-  <ng-template
-    [ngTemplateOutlet]="numberBlock"
-    [ngTemplateOutletContext]="{ block: result() }" />
-</div>
-
-<!-- Template: Number Block or Placeholder -->
-<ng-template #numberBlock let-block="block" let-placeholder="placeholder">
-  @if (block.n > 1) {
-    <app-number-block class="no-grab" [block]="block" />
-  } @else {
-    @if (placeholder) {
-      <span class="placeholder">{{ placeholder }}</span>
-    }
+  @if (result().n > 1) {
+    <app-number-block class="no-grab" [block]="result()" />
   }
-</ng-template>
+</div>

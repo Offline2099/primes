@@ -16,6 +16,9 @@
   @include ui-block($bg-bright);
   &.no-grab {
     cursor: default;
+    &.clickable {
+      cursor: pointer;
+    }
   }
   &.locked {
     opacity: .5;

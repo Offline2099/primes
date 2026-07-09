@@ -12,7 +12,7 @@ const ONE: NumberBlock = {
 
 @Component({
   selector: 'app-multiplier',
-  imports: [NgTemplateOutlet, NumberBlockComponent],
+  imports: [NumberBlockComponent],
   templateUrl: './multiplier.component.html',
   styleUrl: './multiplier.component.scss',
 })
@@ -41,21 +41,20 @@ export class MultiplierComponent {
 
   onDrop(index: number): void {
     if (!this.dragged()) return;
-    if (this.frameId != null) cancelAnimationFrame(this.frameId);
     const dragged: NumberBlock = { ...this.dragged()! };
-    this.updateOperand(index);
-    this.result.set({ ...ONE });
-    this.frameId = requestAnimationFrame(() => {
-     this.updateOperand(index, dragged);
-     this.frameId = null;
-    });
+    this.updateOperand(index, dragged);
   }
 
   updateOperand(index: number, block?: NumberBlock): void {
-    this.operands.update(array => {
-      const next = [...array];
-      next[index] = block ? { ...block } : { ...ONE };
-      return next;
+    if (this.frameId != null) cancelAnimationFrame(this.frameId);
+    this.result.set({ ...ONE });
+    this.frameId = requestAnimationFrame(() => {
+      this.operands.update(array => {
+        const next = [...array];
+        next[index] = block ? { ...block } : { ...ONE };
+        return next;
+      });
+      this.frameId = null;
     });
   }
 
@@ -71,6 +70,10 @@ export class MultiplierComponent {
 
   onReset(): void {
     this.operands.set(this.defaultOperands(this.levelData().numberOfOperands));
+  }
+
+  onOperandClick(index: number): void {
+    this.updateOperand(index);
   }
 
   ngOnDestroy(): void {

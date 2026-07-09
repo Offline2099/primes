@@ -1,6 +1,7 @@
-import { Component, computed, input, output } from '@angular/core';
-import { LevelObjective } from '../../types/level-objective.interface';
+import { Component, input, computed, output } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { Mode } from '../../constants/mode.enum';
+import { LevelObjective } from '../../types/level-objective.interface';
 
 @Component({
   selector: 'app-objectives',
@@ -10,15 +11,12 @@ import { NgClass } from '@angular/common';
 })
 export class ObjectivesComponent {
 
-  objectives = input.required<LevelObjective[]>();
-  allObjectivesReached = computed<boolean>(() => 
-    this.objectives().every(objective =>  objective.isReached)
-  );
-  
-  next = output<void>();
+  readonly Mode = Mode;
 
-  onNext(): void {
-    this.next.emit();
-  }
+  mode = input.required<Mode>();
+  objectives = input.required<LevelObjective[]>();
+  currentObjectiveIndex = input.required<number>();
+
+  currentNumber = computed<number>(() => this.objectives()[this.currentObjectiveIndex()]?.n || 0);
 
 }

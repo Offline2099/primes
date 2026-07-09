@@ -1,13 +1,35 @@
 <h2>Level {{ level() }}</h2>
 @if (levelData(); as data) {
-  
-  <app-multiplier
-    [levelData]="data"
-    [dragged]="dragged()"
-    (calculation)="onCalculation($event)"
-  />
-  <div class="wrapper">
-    <app-number-list [list]="list" [(dragged)]="dragged" />
-    <app-objectives [objectives]="currentObjectives()" (next)="nextLevel()" />
+  <div class="wrapper-outer">
+    <app-multiplier
+      [levelData]="data"
+      [dragged]="dragged()"
+      (calculation)="onCalculation($event)"
+    />
+    <button
+      type="button"
+      [ngClass]="{ 'disabled': levelState !== LevelState.complete }"
+      (click)="nextLevel()">
+      Next Level
+    </button>
+  </div>
+  <div class="wrapper-outer">
+    <app-number-list [list]="numberList" [(dragged)]="dragged" />
+    <div class="wrapper-inner">
+      @if (mode() === Mode.hard) {
+        <app-timer
+          [level]="level()"
+          [isLevelComplete]="levelState === LevelState.complete"
+          (reset)="onTimerReset()"
+          (expire)="onTimerExpiry()"
+        />
+      }
+      <app-objectives
+        [mode]="mode()"
+        [objectives]="levelObjectives()"
+        [currentObjectiveIndex]="currentObjectiveIndex"
+      />
+      <button type="button" (click)="toMenu()">Back to Menu</button>
+    </div>
   </div>
 }

@@ -1,0 +1,10 @@
+@for (option of options; track option.mode) {
+  <button type="button" class="menu-option" (click)="selectOption(option.mode)">
+    <div class="title">{{ option.title }}</div>
+    <ul class="features">
+      @for (feature of option.features; track $index) {
+        <li>{{ feature }}</li>
+      }
+    </ul>
+  </button>
+}

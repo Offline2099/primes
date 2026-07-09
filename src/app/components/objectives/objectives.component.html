@@ -1,15 +1,25 @@
 <header class="panel-header">
   <span>Level Objectives</span>
 </header>
-@if (allObjectivesReached()) {
-  <button type="button" class="panel-button" (click)="onNext()">
-    <span>Next Level</span>
-  </button>
-}
 
 @for (objective of objectives(); track objective.n) {
-  <div class="objective" [ngClass]="{ 'reached': objective.isReached }">
-    <span class="text">Produce number {{ objective.n }}</span>
-    <span class="check-mark">&#10004;</span>
+  <div 
+    class="objective"
+    [ngClass]="{ 
+      'current': mode() === Mode.easy || objective.n === currentNumber(),
+      'reached': objective.isReached 
+    }">
+    <span class="status">
+      @if (!objective.isReached && (mode() === Mode.easy || objective.n !== currentNumber())) {
+        <span>&bull;</span>
+      }
+      @if (mode() !== Mode.easy && objective.n === currentNumber()) {
+        <span>&#10132;</span>
+      }
+      @if (objective.isReached) {
+        <span class="check-mark">&#10004;</span>
+      }
+    </span>
+    <span >Produce number {{ objective.n }}</span>
   </div>
 }

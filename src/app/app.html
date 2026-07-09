@@ -3,7 +3,11 @@
 </header>
 
 <main>
-  <app-game />
+  @if (isGameActive) {
+    <app-game [mode]="mode" (menu)="showMenu()" />
+  } @else {
+    <app-menu (select)="startGame($event)" />
+  }
 </main>
 
 <footer>
