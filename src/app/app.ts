@@ -2,6 +2,9 @@ import { Component } from '@angular/core';
 import { Mode } from './constants/mode.enum';
 import { MenuComponent } from './components/menu/menu.component';
 import { GameComponent } from './components/game/game.component';
+import { GameSettings } from './types/game-settings.imterface';
+
+const DEFAULT_LEVEL: number = 1;
 
 @Component({
   selector: 'app-root',
@@ -13,9 +16,11 @@ export class App {
 
   isGameActive: boolean = false;
   mode: Mode = Mode.normal;
+  level: number = DEFAULT_LEVEL;
 
-  startGame(mode: Mode): void {
-    this.mode = mode;
+  startGame(settings: GameSettings): void {
+    this.mode = settings.mode;
+    this.level = settings.level;
     this.isGameActive = true;
   }
 

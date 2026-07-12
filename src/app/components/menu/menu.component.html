@@ -1,10 +1,27 @@
 @for (option of options; track option.mode) {
-  <button type="button" class="menu-option" (click)="selectOption(option.mode)">
-    <div class="title">{{ option.title }}</div>
-    <ul class="features">
-      @for (feature of option.features; track $index) {
-        <li>{{ feature }}</li>
-      }
-    </ul>
-  </button>
+  <div class="menu-option-container">
+    <button type="button" class="menu-option" (click)="continueGame(option.mode)">
+      <div class="title">{{ option.title }}</div>
+      <ul class="features">
+        @for (feature of option.features; track $index) {
+          <li>{{ feature }}</li>
+        }
+      </ul>
+    </button>
+    @if (currentProgress[option.mode] > 0) {
+      <div>
+        <span>Levels:</span>
+        @for (level of LEVELS; track $index) {
+          <button
+            type="button"
+            class="level-button"
+            [ngClass]="{ 'button-disabled': $index > currentProgress[option.mode] }"
+            (click)="playLevel(option.mode, $index + 1)"
+          >
+            {{ $index + 1 }}
+          </button>
+        }
+      </div>
+    }
+  </div>
 }

@@ -4,7 +4,7 @@
 
 <main>
   @if (isGameActive) {
-    <app-game [mode]="mode" (menu)="showMenu()" />
+    <app-game [mode]="mode" [(level)]="level" (menu)="showMenu()" />
   } @else {
     <app-menu (select)="startGame($event)" />
   }

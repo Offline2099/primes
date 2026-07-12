@@ -1,5 +1,9 @@
 import { Component, output } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { Mode } from '../../constants/mode.enum';
+import { LEVELS } from '../../constants/levels';
+import { GameSettings } from '../../types/game-settings.imterface';
+import { ProgressService } from '../../services/progress.service';
 
 interface MenuOption {
   mode: Mode;
@@ -9,11 +13,13 @@ interface MenuOption {
 
 @Component({
   selector: 'app-menu',
-  imports: [],
+  imports: [NgClass],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
 })
 export class MenuComponent {
+
+  readonly LEVELS = LEVELS;
 
   readonly options: MenuOption[] = [
     {
@@ -42,10 +48,24 @@ export class MenuComponent {
     }
   ];
 
-  select = output<Mode>();
+  currentProgress: Record<Mode, number>;
 
-  selectOption(mode: Mode): void {
-    this.select.emit(mode);
+  select = output<GameSettings>();
+
+  constructor(private progressService: ProgressService) {
+    this.currentProgress = this.progressService.getProgress();
+  }
+
+  continueGame(mode: Mode): void {
+    this.selectOption({ mode, level: this.currentProgress[mode] + 1 });
+  }
+
+  playLevel(mode: Mode, level: number): void {
+    this.selectOption({ mode, level });
+  }
+
+  selectOption(settings: GameSettings): void {
+    this.select.emit(settings);
   }
 
 }

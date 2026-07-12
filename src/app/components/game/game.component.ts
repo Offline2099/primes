@@ -1,4 +1,4 @@
-import { Component, signal, input, computed, linkedSignal, output, viewChild } from '@angular/core';
+import { Component, signal, input, computed, linkedSignal, output, viewChild, effect, model } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { LEVELS } from '../../constants/levels';
 import { Mode } from '../../constants/mode.enum';
@@ -10,6 +10,7 @@ import { ObjectivesComponent } from '../objectives/objectives.component';
 import { NumberListComponent } from '../number-list/number-list.component';
 import { TimerComponent } from '../timer/timer.component';
 import { NumberListService } from '../../services/number-list.service';
+import { ProgressService } from '../../services/progress.service';
 
 enum LevelState {
   running = 1,
@@ -36,11 +37,13 @@ export class GameComponent {
   mode = input.required<Mode>();
 
   numberList: NumberBlock[];
-  level = signal<number>(1);
+  level = model.required<number>();
   levelData = computed<Level | null>(() => this.getLevelData(this.level()));
   levelObjectives = linkedSignal<LevelObjective[]>(() =>
     this.getLevelObjectives(this.levelData())
   );
+
+  isFirstRun: boolean = true;
   
   levelState = LevelState.running;
   currentObjectiveIndex: number = 0;
@@ -52,9 +55,17 @@ export class GameComponent {
 
   menu = output<void>();
 
-  constructor(private numberListService: NumberListService) {
+  constructor(
+    private numberListService: NumberListService,
+    private progressService: ProgressService
+  ) {
     this.numberList = this.numberListService.generateNumberList();
-    //this.loadLevel(10);
+    effect(() => {
+      const level: number = this.level();
+      if (!this.isFirstRun) return;
+      this.isFirstRun = false;
+      if (level > 1) this.loadLevel(level);
+    });
   }
 
   getLevelData(level: number): Level | null {
@@ -82,7 +93,7 @@ export class GameComponent {
   }
 
   setNextObjectiveIndex(): void {
-    if (this.mode() === Mode.easy || this.currentObjectiveIndex === NO_OBJECTIVE) return;
+    if (this.currentObjectiveIndex === NO_OBJECTIVE) return;
     if (this.currentObjectiveIndex < this.levelObjectives().length - 1) 
       this.currentObjectiveIndex++;
     else this.currentObjectiveIndex = NO_OBJECTIVE;
@@ -101,7 +112,10 @@ export class GameComponent {
     this.numberList = this.numberListService.unlockNumbers(this.numberList, [producedNumber]);
     this.reachObjective(producedNumber);
     this.setNextObjectiveIndex();
-    if (this.currentObjectiveIndex === NO_OBJECTIVE) this.levelState = LevelState.complete;
+    if (this.currentObjectiveIndex === NO_OBJECTIVE) {
+      this.levelState = LevelState.complete;
+      this.progressService.saveProgress(this.mode(), this.level());
+    }
     if (this.level() === LEVELS.length) this.isGameComplete = true;
   }
 
