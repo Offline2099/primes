@@ -6,22 +6,35 @@
 </button>
 
 @for (operand of operands(); track $index) {
-  <div class="operand-container" (dragover)="onDragOver($event)" (drop)="onDrop($index)">
-    @if (operand.n > 1) {
-      <app-number-block class="no-grab clickable" [block]="operand" (click)="onOperandClick($index)" />
-    } @else {
-      @if (hasOperands()) {
-        <span class="placeholder">1</span>
+  <div class="wrapper">
+    @if (!$first) {
+      <div class="sign">&#10799;</div>
+    }
+    <div
+      class="operand-container"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($index)"
+      (click)="onClick($index)"
+    >
+      @if (operand.n > 1) {
+        <app-number-block
+          class="no-grab clickable"
+          [block]="operand"
+          (click)="onOperandClick($index)"
+        />
+      } @else {
+        @if (hasOperands()) {
+          <span class="placeholder">1</span>
+        }
       }
+    </div>
+  </div>
+}
+<div class="wrapper">
+  <div class="sign">=</div>
+  <div class="result-container">
+    @if (result().n > 1) {
+      <app-number-block class="no-grab" [block]="result()" />
     }
   </div>
-  @if (!$last) {
-    <div class="sign">&#10799;</div>
-  }
-}
-<div class="sign">=</div>
-<div class="result-container">
-  @if (result().n > 1) {
-    <app-number-block class="no-grab" [block]="result()" />
-  }
 </div>

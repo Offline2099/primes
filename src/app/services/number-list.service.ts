@@ -1,10 +1,20 @@
 import { Injectable } from '@angular/core';
 import { NumberBlock } from '../types/number-block.interface';
 
+const ONE: NumberBlock = {
+  n: 1,
+  isLocked: false,
+  isPrime: false,
+};
+
 @Injectable({
   providedIn: 'root',
 })
 export class NumberListService {
+
+  unitBlock(): NumberBlock {
+    return { ...ONE };
+  }
 
   generateNumberList(): NumberBlock[] {
     return Array.from({ length: 100 }, (_, index) => ({
@@ -15,7 +25,8 @@ export class NumberListService {
   }
 
   isUnlocked(list: NumberBlock[], n: number): boolean {
-    return n > 0 && n < list.length && !list[n - 1].isLocked;
+    if (!this.isOnList(list, n)) return true;
+    return !list[n - 1].isLocked;
   }
 
   unlockNumbers(list: NumberBlock[], numbers: number[]): NumberBlock[] {
@@ -28,6 +39,10 @@ export class NumberListService {
     return list.map((block, index) =>
       numbers.includes(index + 1) ? { ...block, isLocked: true } : block
     );
+  }
+
+  private isOnList(list: NumberBlock[], n: number): boolean {
+    return n > 0 && n <= list.length;
   }
 
   private isPrime(n: number): boolean {

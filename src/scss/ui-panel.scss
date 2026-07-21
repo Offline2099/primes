@@ -1,63 +1,112 @@
 @use 'base' as *;
-
-@mixin ui-block($bg: $bg-normal) {
-  position: relative;
-  padding: 10px;
-  border: 1px solid $border-normal;
-  border-radius: 10px;
-  background-color: $bg;
-}
+@use 'background' as *;
 
 $block-header-height: 26px;
+$block-header-cut-length: 18px;
+$block-header-cut-length-mobile: 14px;
 
-@mixin on-top-edge($height, $turncated) {
+$block-button-height: 20px;
+$block-button-cut-length: 16px;
+$block-button-cut-length-mobile: 12px;
+
+@mixin on-top-edge($height, $cut-length, $border) {
   position: absolute;
-  top: calc(0px - $height / 2);
+  top: calc(-1px - $height / 2);
   display: flex;
   align-items: center;
   height: $height;
-  padding: 0 calc($turncated + 5px);
+  padding: 0 calc($cut-length + 15px);
   clip-path: polygon(
     0 50%,
-    $turncated 0,
-    calc(100% - $turncated) 0,
+    $cut-length 0,
+    calc(100% - $cut-length) 0,
     100% 50%,
-    calc(100% - $turncated) 100%,
-    $turncated 100%
+    calc(100% - $cut-length) 100%,
+    $cut-length 100%
   );
+  text-shadow: .5px .5px black;
+  transition: .2s;
+  @include mobile {
+    padding: 0 calc($cut-length + 5px);
+  }
   &:before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: -1px;
-    background-color: $border-normal;
+    background-color: $border;
     clip-path: inherit;
   }
   &:after {
     content: '';
     position: absolute;
     z-index: 0;
-    inset: 1px;
+    inset: 2px;
     background-color: $bg-normal;
     clip-path: inherit;
+    transition: .2s;
   }
   & > * {
     z-index: 1;
   }
 }
 
-@mixin ui-panel($bg: $bg-normal) {
+@mixin panel-style($bg-color, $border-color, $header-text-color) {
+  border: 2px solid $border-color;
+  @include bg-hexagonal($bg-dark, $bg-color, 10px);
+  .panel-header {
+    color: $header-text-color;
+    @include on-top-edge($block-header-height, $block-header-cut-length, $border-color);
+    @include mobile {
+      @include on-top-edge($block-header-height, $block-header-cut-length-mobile, $border-color);
+    }
+  }
+  .panel-button {
+    @include on-top-edge($block-button-height, $block-button-cut-length, $border-color);
+    @include mobile {
+      @include on-top-edge($block-button-height, $block-button-cut-length-mobile, $border-color);
+    }
+  }
+}
+
+@mixin ui-panel {
   margin-top: calc($block-header-height / 2);
-  @include ui-block($bg);
+  position: relative;
+  padding: 10px;
+  border-radius: 6px;
+  &.game-easy {
+    @include panel-style($bg-accent-easy, $border-accent-easy, $text-accent-easy-light);
+  }
+  &.game-normal {
+    @include panel-style($bg-accent-normal, $border-accent-normal, $text-accent-normal-light);
+  }
+  &.game-hard {
+    @include panel-style($bg-accent-hard, $border-accent-hard, $text-accent-hard-light);
+  }
   & {
-    padding-top: calc($block-header-height / 2 + 10px);
+    padding-top: calc($block-header-height / 2 + 10px) !important;
   }
   .panel-header {
     left: 20px;
-    @include on-top-edge($block-header-height, 20px);
+    font-weight: bold;
+    @include mobile {
+      left: 10px;
+      font-size: 15px;
+    }
   }
   .panel-button {
     right: 15px;
-    @include on-top-edge(18px, 15px);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    @include hover {
+      color: $text-active;
+      &:after {
+        background-color: $bg-active-dark;
+      }
+    }
+    @include mobile {
+      right: 10px;
+      font-size: 13px;
+    }
   }
 }

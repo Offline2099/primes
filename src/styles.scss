@@ -26,3 +26,8 @@ button {
   border: none;
   cursor: pointer;
 }
+
+::selection {
+  color: $text-selection;
+  background-color: $bg-selection;
+}

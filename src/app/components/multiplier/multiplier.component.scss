@@ -2,11 +2,21 @@
 
 :host {
   display: flex;
+  flex-wrap: wrap;
   width: min-content;
   align-items: center;
   width: 100%;
   gap: 7px;
   @include ui-panel;
+  @include tablet {
+    width: 100%;
+  }
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .operand-container {
@@ -14,10 +24,13 @@
   justify-content: center;
   align-items: center;
   border: 1px solid $border-normal;
-  border-radius: 14px;
-  background-color: $bg-base;
+  border-radius: 10px;
+  background-color: $bg-dark;
   animation: fade-in .5s;
   @include square(60px);
+  @include mobile {
+    @include square(38px);
+  }
   .placeholder {
     animation: fade-in .5s;
     user-select: none;
@@ -29,6 +42,10 @@
   font-size: 30px;
   user-select: none;
   animation: fade-in .5s;
+  @include mobile {
+    height: 20px;
+    line-height: 20px;
+  }
 }
 
 .result-container {
@@ -36,4 +53,7 @@
   justify-content: center;
   align-items: center;
   height: 60px;
+  @include mobile {
+    height: 38px;
+  }
 }

@@ -1,0 +1,113 @@
+@use '../../../scss' as *;
+
+$bg-map: (
+  game-easy: $bg-accent-easy,
+  game-normal: $bg-accent-normal,
+  game-hard: $bg-accent-hard,
+);
+
+$border-color-map: (
+  game-easy: $border-accent-easy,
+  game-normal: $border-accent-normal,
+  game-hard: $border-accent-hard,
+);
+
+$header-color-map: (
+  game-easy: $text-accent-easy,
+  game-normal: $text-accent-normal,
+  game-hard: $text-accent-hard,
+);
+
+$mode-text-color-map: (
+  game-easy: $text-accent-easy-light,
+  game-normal: $text-accent-normal-light,
+  game-hard: $text-accent-hard-light,
+);
+
+:host {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .8;
+  }
+  @each $mode, $bg in $bg-map {
+    &.#{$mode}:before {
+      background-color: $bg;
+    }
+  }
+  animation: fade-in 1s;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(500px, calc(100% - 20px));
+  height: min-content;
+  margin-top: 20vh;
+  padding: 15px 5px;
+  border-radius: 6px;
+  @each $mode, $color in $border-color-map {
+    :host.#{$mode} & {
+      border: 2px solid $color;
+    }
+  }
+  @each $mode, $bg in $bg-map {
+    :host.#{$mode} & {
+      @include bg-hexagonal($bg-dark, $bg, 10px);
+    }
+  }
+  h2 {
+    display: inline-block;
+    font-size: 24px;
+    color: transparent;
+    @each $mode, $color in $header-color-map {
+      :host.#{$mode} & {
+        background: linear-gradient($text-normal, $color);
+        background-clip: text;
+      }
+    }
+    @include tablet {
+      font-size: 20px;
+    }
+    @include mobile {
+      font-size: 18px;
+    }
+  }
+  .mode-current {
+    @each $mode, $color in $mode-text-color-map {
+      :host.#{$mode} & {
+        color: $color;
+      }
+    }
+  }
+}
+
+button {
+  width: 100px;
+  padding: 5px;
+  border-radius: 6px;
+  
+  transition: .2s;
+  @each $mode, $color in $border-color-map {
+    :host.#{$mode} & {
+      border: 1px solid $color;
+    }
+  }
+  @each $mode, $bg in $bg-map {
+    :host.#{$mode} & {
+      background: linear-gradient(135deg, $bg, $bg-normal, $bg);
+    }
+  }
+  @include hover {
+    filter: brightness(1.2);
+  }
+}

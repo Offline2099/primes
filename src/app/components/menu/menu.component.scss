@@ -4,37 +4,154 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
-  width: 1000px;
-  padding: 10vh 10px 50px 10px;
-  background-color: $bg-dark;
+  gap: 50px;
+  width: 100%;
+  padding: 10vh 0 50px 0;
+  animation: fade-in .5s .2s both;
+  @include mobile {
+    gap: 20px;
+    padding-top: 5vh;
+  }
 }
 
-.menu-option-container {
+$option-container-border-map: (
+  option-easy: $border-accent-easy,
+  option-normal: $border-accent-normal,
+  option-hard: $border-accent-hard,
+);
+
+$option-title-color-map: (
+  option-easy: $text-accent-easy,
+  option-normal: $text-accent-normal,
+  option-hard: $text-accent-hard,
+);
+
+$option-text-color-map: (
+  option-easy: $text-accent-easy-light,
+  option-normal: $text-accent-normal-light,
+  option-hard: $text-accent-hard-light,
+);
+
+$option-bg-map: (
+  option-easy: $bg-accent-easy,
+  option-normal: $bg-accent-normal,
+  option-hard: $bg-accent-hard,
+);
+
+//=============================================================================
+//  Option Container
+//=============================================================================
+
+.option-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   width: 540px;
-  @include ui-block;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    $bg-accent-menu-dark,
+    $bg-accent-menu-light,
+    $bg-accent-menu-dark
+  );
+  &:before,
+  &:after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    border-radius: 10px;
+  }
+  @each $mode, $color in $option-container-border-map {
+    &.#{$mode}:before {
+      background: linear-gradient(135deg, $color, $border-accent-menu, $color);
+    }
+  }
+  &:after {
+    background: $border-accent-menu;
+    opacity: 1;
+    transition: .3s;
+  }
+  @include hover {
+    &:after {
+      opacity: 0;
+    }
+  }
+  @include mobile {
+    width: min(540px, 100% - 20px);
+    padding: 5px;
+    gap: 5px;
+  }
 }
+
+//=============================================================================
+//  Option Button
+//=============================================================================
 
 .menu-option {
   display: flex;
   align-self: stretch;
   flex-direction: column;
   gap: 10px;
-  @include ui-block;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: transparent;
+  transition: .2s;
+  @include hover {
+    background-color: $bg-bright;
+    box-shadow: 0 0 2px 2px rgba(255, 255, 255, .05) inset;
+    @each $mode, $color in $option-bg-map {
+      .#{$mode} & {
+        background-color: $color;
+      }
+    }
+  }
+  @include mobile {
+    padding: 10px 5px;
+    box-shadow: 0 0 2px 2px rgba(255, 255, 255, .05) inset;
+    @each $mode, $color in $option-bg-map {
+      .#{$mode} & {
+        background-color: $color;
+      }
+    }
+  }
   .title {
+    color: transparent;
     font-size: 24px;
-    letter-spacing: 0.03em;
+    font-weight: 600;
+    letter-spacing: .05em;
+    @each $mode, $color in $option-title-color-map {
+      .#{$mode} & {
+        background: linear-gradient($text-normal, $color);
+        background-clip: text;
+      }
+    }
+    @include tablet {
+      font-size: 20px;
+    }
+    @include mobile {
+      font-size: 18px;
+    }
   }
   .features {
     list-style-type: none;
     font-size: 16px;
     text-align: left;
+    @include mobile {
+      font-size: 15px;
+    }
     li {
+      display: flex;
       margin-bottom: 5px;
+      letter-spacing: .05em;
+      @each $mode, $color in $option-text-color-map {
+        .#{$mode} & {
+          color: $color;
+        }
+      }
       &:last-of-type {
         margin-bottom: none;
       }
@@ -42,18 +159,86 @@
         content: '\27A4';
         display: inline-block;
         padding: 0 5px;
+        color: transparent;
         font-size: smaller;
-        transform: translateY(-1px);
+        @each $mode, $color in $option-title-color-map {
+          .#{$mode} & {
+            background: linear-gradient(90deg, $text-normal, $color);
+            background-clip: text;
+          }
+        }
       }
     }
   }
 }
 
-.level-button {
-  margin: 0 5px;
-  @include ui-block;
-  &.button-disabled {
-    pointer-events: none;
-    opacity: .5;
+//=============================================================================
+//  Level Buttons
+//=============================================================================
+
+.level-buttons {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+  @each $mode, $color in $option-text-color-map {
+    .#{$mode} & {
+      color: $color;
+    }
+  }
+  @include mobile {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  .label {
+    padding-right: 15px;
+    font-size: 18px;
+    user-select: none;
+    @include mobile {
+      width: 100%;
+      padding-right: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+  }
+  .level-button {
+    position: relative;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    font-weight: 600;
+    @each $mode, $color in $option-container-border-map {
+      .#{$mode} & {
+        background: $color;
+      }
+    }
+    &.button-disabled {
+      pointer-events: none;
+      opacity: .5;
+      filter: grayscale(1);
+    }
+    &:before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 1px;
+      background: $bg-normal;
+      clip-path: inherit;
+      pointer-events: none;
+      transition: .2s;
+    }
+    @include square(32px);
+    @include hover {
+      @each $mode, $color in $option-bg-map {
+        .#{$mode} &:before {
+          background: $color;
+        }
+      }
+    }
+    @include mobile {
+      @include square(24px);
+    }
+    span {
+      position: relative;
+      z-index: 2;
+    }
   }
 }

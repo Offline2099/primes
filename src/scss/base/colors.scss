@@ -1,10 +1,85 @@
+@use 'sass:color';
+
+$accent-menu: rgb(255, 0, 255);
+$accent-easy: rgb(0, 255, 0);
+$accent-normal: rgb(0, 0, 255);
+$accent-hard: rgb(255, 0, 0);
+$accent-prime: indigo;
+$accent-active: purple;
+$accent-success: seagreen;
+
+//=============================================================================
+//  Text
+//=============================================================================
+
 $text-normal: #aaa;
 $text-dark: #666;
-$text-success: green;
+$text-darker: #444;
+$text-active: goldenrod;
+$text-success: color.adjust($accent-success, $lightness: 10%);
+$text-failure: crimson;
+
+$text-selection: white;
+
+$text-accent-menu-dark: color.adjust($accent-menu, $saturation: -60%, $lightness: -15%);
+$text-accent-easy-dark: color.adjust($accent-easy, $saturation: -60%, $lightness: -15%);
+$text-accent-normal-dark: color.adjust($accent-normal, $saturation: -60%, $lightness: -15%);
+$text-accent-hard-dark: color.adjust($accent-hard, $saturation: -50%, $lightness: -15%);
+
+$text-accent-menu: color.adjust($accent-menu, $saturation: -60%, $lightness: -12%);
+$text-accent-easy: color.adjust($accent-easy, $saturation: -60%, $lightness: -12%);
+$text-accent-normal: color.adjust($accent-normal, $saturation: -70%, $lightness: -6%);
+$text-accent-hard: color.adjust($accent-hard, $saturation: -50%, $lightness: -10%);
+
+$text-accent-menu-light: color.adjust($accent-menu, $saturation: -80%, $lightness: 5%);
+$text-accent-easy-light: color.adjust($accent-easy, $saturation: -80%, $lightness: 5%);
+$text-accent-normal-light: color.adjust($accent-normal, $saturation: -80%, $lightness: 5%);
+$text-accent-hard-light: color.adjust($accent-hard, $saturation: -70%, $lightness: 5%);
+
+//=============================================================================
+//  Backgrounds
+//=============================================================================
 
 $bg-base: black;
 $bg-dark: #111;
 $bg-normal: #222;
 $bg-bright: #333;
 
+$bg-selection: color.adjust($accent-success, $alpha: -0.5);
+
+$bg-accent-menu-transparent: color.adjust($accent-menu, $alpha: -0.9);
+$bg-accent-easy-transparent: color.adjust($accent-easy, $alpha: -0.9);
+$bg-accent-normal-transparent: color.adjust($accent-normal, $alpha: -0.9);
+$bg-accent-hard-transparent: color.adjust($accent-hard, $alpha: -0.9);
+
+$bg-accent-menu-light: color.adjust($accent-menu, $saturation: -70%, $lightness: -36%);
+$bg-accent-menu-dark: color.adjust($accent-menu, $saturation: -70%, $lightness: -40%);
+
+$bg-accent-easy: color.adjust($accent-easy, $saturation: -70%, $lightness: -40%);
+$bg-accent-normal: color.adjust($accent-normal, $saturation: -70%, $lightness: -36%);
+$bg-accent-hard: color.adjust($accent-hard, $saturation: -70%, $lightness: -37%);
+
+$bg-prime-light: color.adjust($accent-prime, $lightness: 10%);
+$bg-prime-dark: color.adjust($accent-prime, $lightness: -10%);
+
+$bg-active-light: color.adjust($accent-active, $lightness: 10%);
+$bg-active-dark: color.adjust($accent-active, $lightness: -10%);
+
+$bg-success-light: color.adjust($accent-success, $lightness: -18%);
+$bg-success-dark: color.adjust($accent-success, $lightness: -22%);
+
+//=============================================================================
+//  Borders
+//=============================================================================
+
 $border-normal: #555;
+$border-dark: #333;
+$border-active: goldenrod;
+
+$border-accent-menu: color.adjust($accent-menu, $saturation: -80%, $lightness: -20%);
+$border-accent-easy: color.adjust($accent-easy, $saturation: -70%, $lightness: -15%);
+$border-accent-normal: color.adjust($accent-normal, $saturation: -70%, $lightness: -10%);
+$border-accent-hard: color.adjust($accent-hard, $saturation: -60%, $lightness: -15%);
+
+$border-accent-prime: color.adjust($accent-prime, $saturation: -40%, $lightness: 30%);
+$border-accent-success: color.adjust($accent-success, $lightness: -5%);

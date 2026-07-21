@@ -1,6 +1,6 @@
-import { Level } from '../types/level.interface';
+import { LevelData } from '../types/level-data.interface';
 
-export const LEVELS: Level[] = [
+export const LEVELS: LevelData[] = [
   {
     numberOfOperands: 2,
     newPrimes: [1, 2],

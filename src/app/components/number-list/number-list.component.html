@@ -1,9 +1,13 @@
-@for (number of list(); track number.n) {
+@for (block of list(); track block.n) {
   <app-number-block
-    [ngClass]="{ 'no-grab': !number.isPrime }"
-    [block]="number"
-    [isDraggable]="number.isPrime"
-    (dragstart)="onDragStart(number)"
+    [ngClass]="{
+      'no-grab': !block.isPrime || !isFinePointer(),
+      'active-block': block.n === activeBlock()?.n && !isFinePointer()
+    }"
+    [block]="block"
+    [isDraggable]="block.isPrime && isFinePointer()"
+    (dragstart)="onDragStart(block)"
     (dragend)="onDragEnd()"
+    (click)="onClick(block)"
   />
 }

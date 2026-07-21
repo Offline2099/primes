@@ -1,0 +1,87 @@
+@use 'base' as *;
+
+@mixin bg-special($color-1, $color-2) {
+  background-color: $color-1;
+  background-image:
+    radial-gradient($color-2 17%, $color-1 18% 35%, transparent 36.5%),
+    radial-gradient($color-2 17%, $color-1 18% 35%, transparent 36.5%),
+    radial-gradient($color-1 34%, $color-2 36% 68%, transparent 70%),
+    repeating-linear-gradient(45deg, $color-2 -12.5% 12.5%, $color-1 37.5%);
+  background-position:
+    -20px -20px,
+    20px 20px,
+    0 0,
+    0 0;
+  background-size:
+    80px 80px,
+    80px 80px,
+    40px 40px,
+    80px 80px;
+}
+
+@mixin bg-hexagonal($color-1, $color-2, $size: 18px) {
+  background-color: $color-1;
+  background-image:
+    conic-gradient(
+      from 60deg at 56.25% calc(425% / 6),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from 60deg at 56.25% calc(425% / 6),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from 180deg at 43.75% calc(425% / 6),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from 180deg at 43.75% calc(425% / 6),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from -60deg at 50% calc(175% / 12),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    ),
+    conic-gradient(
+      from -60deg at 50% calc(175% / 12),
+      transparent 0deg,
+      transparent 0.5deg,
+      $color-2 0.5deg,
+      $color-2 119.5deg,
+      transparent 119.5deg,
+      transparent 120deg
+    );
+  background-position:
+    0 0,
+    $size calc(31 * $size / 18),
+    0 0,
+    $size calc(31 * $size / 18),
+    $size 0,
+    0 calc(31 * $size / 18);
+  background-size: calc(2 * $size) calc(31 * $size / 9);
+}

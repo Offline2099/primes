@@ -20,27 +20,22 @@ interface MenuOption {
 export class MenuComponent {
 
   readonly LEVELS = LEVELS;
+  readonly Mode = Mode;
 
   readonly options: MenuOption[] = [
     {
       mode: Mode.easy,
-      title: 'Easy',
-      features: [
-        'The objectives can be completed in any order.',
-        'There are no time limits.'
-      ]
+      title: 'EASY',
+      features: ['The objectives can be completed in any order.']
     },
     {
       mode: Mode.normal,
-      title: 'Normal',
-      features: [
-        'The objectives must be completed in the order they appear.',
-        'There are no time limits.'
-      ]
+      title: 'NORMAL',
+      features: ['The objectives must be completed in the order they appear.']
     },
     {
       mode: Mode.hard,
-      title: 'Hard',
+      title: 'HARD',
       features: [
         'The objectives must be completed in the order they appear.',
         'Each level must be finished before the timer runs out.'
@@ -67,5 +62,5 @@ export class MenuComponent {
   selectOption(settings: GameSettings): void {
     this.select.emit(settings);
   }
-
+  
 }

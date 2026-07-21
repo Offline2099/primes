@@ -1,44 +1,31 @@
-import { Component, input, computed, signal, effect, output } from '@angular/core';
+import { Component, input, computed, signal, effect, output, model } from '@angular/core';
 import { Subscription, interval, take } from 'rxjs';
 import { LEVELS } from '../../constants/levels';
+import { LevelState } from '../../constants/level-state.enum';
 
+const ONE_SEC: number = 1000;
 const TIME_PER_OBJECTIVE_SEC: number = 10;
 
 @Component({
   selector: 'app-timer',
+  host: {
+    '[class.timer-low]': 'currentTimeSec() <= 5',
+    '[class.game-failure]': 'levelState() === LevelState.failed',
+    '[class.game-success]': 'levelState() === LevelState.complete'
+  },
   imports: [],
   templateUrl: './timer.component.html',
   styleUrl: './timer.component.scss',
 })
 export class TimerComponent {
 
-  level = input.required<number>();
-  isLevelComplete = input.required<boolean>();
-  currentTimeSec = signal<number>(0);
+  readonly LevelState = LevelState;
+
+  levelState = input.required<LevelState>();
+  currentTimeSec = input.required<number>();
   currentTime = computed<string>(() => this.formatTime(this.currentTimeSec()));
 
-  countdown: Subscription | null = null;
-
   reset = output<void>();
-  expire = output<void>();
-
-  constructor() {
-    effect(() => this.resetTimer(this.level()));
-  }
-
-  resetTimer(level: number): void {
-    const totalSeconds: number = 
-      TIME_PER_OBJECTIVE_SEC * LEVELS[level - 1].objectives.length;
-    this.currentTimeSec.set(totalSeconds);
-    this.countdown?.unsubscribe();
-    this.countdown = interval(1000)
-      .pipe(take(totalSeconds))
-      .subscribe(() => {
-        if (this.isLevelComplete()) return;
-        this.currentTimeSec.update(value => value - 1);
-        if (this.currentTimeSec() === 0) this.expire.emit();
-      });
-  }
 
   formatTime(totalSeconds: number): string {
     const minutes: number = Math.floor(totalSeconds / 60);
@@ -48,11 +35,6 @@ export class TimerComponent {
 
   onReset(): void {
     this.reset.emit();
-    this.resetTimer(this.level());
-  }
-
-  ngOnDestroy(): void {
-    this.countdown?.unsubscribe();
   }
 
 }

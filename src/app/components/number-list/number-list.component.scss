@@ -1,6 +1,12 @@
+@use '../../../scss' as *;
+
 :host {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 5px;
   width: min-content;
+  @include mobile {
+    width: 100%;
+    gap: 2px;
+  }
 }

@@ -1,11 +1,13 @@
 <header class="panel-header">
   <span>Time Left</span>
 </header>
-@if (!isLevelComplete()) {
+
+@if (levelState() !== LevelState.complete) {
   <button type="button" class="panel-button" (click)="onReset()">
     <span>Restart Level</span>
   </button>
 }
+
 @for (char of currentTime(); track $index) {
   <span class="digit">{{ char }}</span>
 }

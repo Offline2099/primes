@@ -1,6 +1,8 @@
 @use '../scss' as *;
 
 $footer-height: 120px;
+$footer-transition: 124px;
+$footer-transition-mobile: 96px;
 
 :host {
   display: flex;
@@ -10,6 +12,16 @@ $footer-height: 120px;
   width: 100%;
   min-height: calc(100vh + $footer-height);
 }
+
+//=============================================================================
+//  Header
+//=============================================================================
+
+$header-color-map: (
+  game-easy: $text-accent-easy-dark,
+  game-normal: $text-accent-normal-dark,
+  game-hard: $text-accent-hard-dark
+);
 
 header {
   display: flex;
@@ -24,8 +36,27 @@ header {
     height: 65px;
   }
   h1 {
+    position: relative;
     padding-bottom: 5px;
     font-size: 40px;
+    color: transparent;
+    background: linear-gradient($text-normal, $text-accent-menu-dark);
+    background-clip: text;
+    &:after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .5s;
+      user-select: none;
+      @each $state, $color in $header-color-map {
+        :host.#{$state} & {
+          background: linear-gradient($text-normal, $color);
+          background-clip: text;
+          opacity: 1;
+        }
+      }
+    }
     @include tablet {
       font-size: 34px;
     }
@@ -36,13 +67,103 @@ header {
   }
 }
 
+//=============================================================================
+//  Content
+//=============================================================================
+
+$main-bg-map: (
+  game-menu: $bg-accent-menu-transparent,
+  game-easy: $bg-accent-easy-transparent,
+  game-normal: $bg-accent-normal-transparent,
+  game-hard: $bg-accent-hard-transparent
+);
+
 main {
+  position: relative;
   display: flex;
   flex-grow: 1;
   justify-content: center;
+  padding-bottom: calc($footer-transition + 15px);
+  @include bg-special($bg-bright, $bg-dark);
+  @include mobile {
+    padding-bottom: calc($footer-transition-mobile + 15px);
+  }
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    transition: .5s;
+  }
+  &:after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: radial-gradient(transparent, rgba(0, 0, 0, .7));
+  }
+  @each $state, $bg in $main-bg-map {
+    :host.#{$state} &:before {
+      background: $bg;
+    }
+  }
+  & > * {
+    z-index: 2;
+  }
+}
+
+//=============================================================================
+//  Footer
+//=============================================================================
+
+@mixin footer-bg {
+  @include bg-hexagonal($bg-dark, $bg-normal, 18px);
+  @include mobile {
+    @include bg-hexagonal($bg-dark, $bg-normal, 14px);
+  }
 }
 
 footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  position: relative;
   height: $footer-height;
-  background-color: $bg-normal;
+  @include footer-bg;
+  &:before {
+    content: '';
+    position: absolute;
+    top: -$footer-transition;
+    left: 0;
+    width: 100%;
+    height: $footer-transition;
+    mask: linear-gradient(transparent, black);
+    @include footer-bg;
+    @include mobile {
+      top: -$footer-transition-mobile;
+      height: $footer-transition-mobile;
+    }
+  }
+  .wrapper {
+    display: flex;
+    margin: auto;
+    padding-bottom: 15px;
+    gap: 15px;
+    a {
+      color: $text-accent-menu;
+      text-decoration: none;
+      transition: .2s;
+      @include hover {
+        color: $text-accent-easy;
+      }
+      @include mobile {
+        font-size: 15px;
+        padding-bottom: 0;
+      }
+    }
+    span {
+      user-select: none;
+    }
+  }
 }

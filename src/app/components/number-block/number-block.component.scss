@@ -1,19 +1,38 @@
 @use '../../../scss' as *;
 
 :host {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 8px;
   min-width: 50px;
   height: 50px;
+  padding: 0 8px;
+  border: 2px solid $border-normal;
+  border-radius: 6px;
+  background: linear-gradient(135deg, $bg-normal, $bg-dark);
   font-weight: bold;
   text-shadow: .5px .5px black;
   user-select: none;
   animation: grow .5s .2s both;
   transition: 1s;
+  overflow: hidden;
   cursor: grab;
-  @include ui-block($bg-bright);
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(135deg, $bg-bright, $bg-normal);
+    transition: 1s;
+  }
+  @include mobile {
+    min-width: 28px;
+    height: 28px;
+    border-width: 1px;
+    font-size: 13px;
+    font-weight: normal;
+  }
   &.no-grab {
     cursor: default;
     &.clickable {
@@ -21,11 +40,26 @@
     }
   }
   &.locked {
-    opacity: .5;
     pointer-events: none;
-    background-color: black !important;
+    color: $text-darker;
+    border-color: $border-dark !important;
+    &:before {
+      opacity: 0;
+    }
   }
   &.prime {
-    background-color: indigo;
+    padding: 0;
+    border-color: $border-accent-prime;
+    &:before {
+      background: linear-gradient(135deg, $bg-prime-light, $bg-prime-dark);
+    }
+  }
+  &.active-block {
+    border-color: $border-active;
+    background: linear-gradient(135deg, $bg-active-light, $bg-active-dark);
+    color: $text-active;
+    &:before {
+      opacity: 0;
+    }
   }
 }

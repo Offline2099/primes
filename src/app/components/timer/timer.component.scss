@@ -5,6 +5,9 @@
   justify-content: center;
   gap: 5px;
   @include ui-panel;
+  @include tablet {
+    width: 100%;
+  }
 }
 
 .digit {
@@ -14,6 +17,26 @@
   width: 30px;
   font-size: 28px;
   font-weight: 400;
-  line-height: 40px;
+  line-height: 38px;
   user-select: none;
+  transition: .2s;
+  :host.timer-low & {
+    color: $text-active;
+  }
+  :host.game-failure & {
+    color: $text-failure;
+  }
+  :host.game-success & {
+    color: $text-success;
+  }
+  @include tablet {
+    width: 26px;
+    font-size: 24px;
+    line-height: 34px;
+  }
+  @include mobile {
+    width: 24px;
+    font-size: 20px;
+    line-height: 30px;
+  }
 }

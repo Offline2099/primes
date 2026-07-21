@@ -1,0 +1,9 @@
+<div class="message">
+  <h2>Congratulations!</h2>
+  <p>
+    <ng-container>You have completed the game on </ng-container>
+    <span class="mode-current">{{ MODE_NAME[mode()] }}</span>
+    <ng-container> mode.</ng-container>
+  </p>
+  <button type="button" (click)="closeOverlay()">OK</button>
+</div>

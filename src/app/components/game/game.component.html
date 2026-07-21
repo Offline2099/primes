@@ -1,35 +1,71 @@
-<h2>Level {{ level() }}</h2>
+<h2>LEVEL {{ level() }}</h2>
+
 @if (levelData(); as data) {
   <div class="wrapper-outer">
-    <app-multiplier
-      [levelData]="data"
-      [dragged]="dragged()"
-      (calculation)="onCalculation($event)"
-    />
-    <button
-      type="button"
-      [ngClass]="{ 'disabled': levelState !== LevelState.complete }"
-      (click)="nextLevel()">
-      Next Level
-    </button>
+    @if (isDesktop()) {
+      <ng-template [ngTemplateOutlet]="multiplier" [ngTemplateOutletContext]="{ data }" />
+      <ng-template [ngTemplateOutlet]="nextLevelButton" />
+    } @else {
+      <ng-template [ngTemplateOutlet]="objectives" />
+      <ng-template [ngTemplateOutlet]="timer" />
+      <ng-template [ngTemplateOutlet]="menuButton" />
+      <ng-template [ngTemplateOutlet]="nextLevelButton" />
+      <ng-template [ngTemplateOutlet]="multiplier" [ngTemplateOutletContext]="{ data }" />
+    }
   </div>
   <div class="wrapper-outer">
-    <app-number-list [list]="numberList" [(dragged)]="dragged" />
-    <div class="wrapper-inner">
-      @if (mode() === Mode.hard) {
-        <app-timer
-          [level]="level()"
-          [isLevelComplete]="levelState === LevelState.complete"
-          (reset)="onTimerReset()"
-          (expire)="onTimerExpiry()"
-        />
-      }
-      <app-objectives
-        [mode]="mode()"
-        [objectives]="levelObjectives()"
-        [currentObjectiveIndex]="currentObjectiveIndex"
-      />
-      <button type="button" (click)="toMenu()">Back to Menu</button>
-    </div>
+    <app-number-list [list]="numberList" [(activeBlock)]="activeBlock" />
+    @if (isDesktop()) {
+      <div class="wrapper-inner">
+        <ng-template [ngTemplateOutlet]="timer" />
+        <ng-template [ngTemplateOutlet]="objectives" />
+        <ng-template [ngTemplateOutlet]="menuButton" />
+      </div>
+    }
   </div>
 }
+
+<ng-template #objectives>
+  <app-objectives
+    [mode]="mode()"
+    [levelState]="levelState"
+    [objectives]="levelObjectives()"
+    [currentObjectiveIndex]="currentObjectiveIndex"
+  />
+</ng-template>
+
+<ng-template #timer>
+  @if (mode() === Mode.hard) {
+    <app-timer
+      class="game-hard"
+      [levelState]="levelState"
+      [currentTimeSec]="currentTimeSec()"
+      (reset)="onTimerReset()"
+    />
+  }
+</ng-template>
+
+<ng-template #nextLevelButton>
+  <button
+    type="button"
+    class="next-level"
+    [ngClass]="{ 'disabled': levelState !== LevelState.complete || isLastLevel() }"
+    (click)="nextLevel()"
+  >
+    Next Level
+  </button>
+</ng-template>
+
+<ng-template #menuButton>
+  <button type="button" class="menu" (click)="toMenu()">Back to Menu</button>
+</ng-template>
+
+<ng-template #multiplier let-data="data">
+  <app-multiplier
+    [mode]="mode()"
+    [(operands)]="operands"
+    [activeBlock]="activeBlock()"
+    (calculation)="onCalculation($event)"
+    (reset)="onMultiplierReset()"
+  />
+</ng-template>

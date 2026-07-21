@@ -4,23 +4,41 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  width: 420px;
+  gap: 5px;
   @include ui-panel;
+  @include tablet {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+  @include mobile {
+    gap: 4px;
+  }
 }
 
 .objective {
   color: $text-dark;
   transition: .3s;
+  @include tablet {
+    padding-right: 8px;
+    border-radius: 4px;
+    background: radial-gradient($bg-bright, $bg-normal);
+  }
   &.current {
     color: $text-normal;
   }
   &.reached {
     color: $text-success;
   }
+  :host.game-failed &:not(.reached) {
+    color: $text-failure;
+  }
   .status {
     display: inline-block;
     width: 30px;
     text-align: center;
+    user-select: none;
     & > * {
       display: inline-block;
       animation: grow .3s .2s both;

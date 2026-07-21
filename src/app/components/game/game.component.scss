@@ -4,29 +4,100 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 15px;
-  width: 1000px;
+  width: 972px;
   padding: 10px 10px 50px 10px;
-  background-color: $bg-dark;
 }
+
+//=============================================================================
+//  Level Header
+//=============================================================================
+
+$level-header-color-map: (
+  game-easy: $text-accent-easy,
+  game-normal: $text-accent-normal,
+  game-hard: $text-accent-hard,
+);
+
+h2 {
+  display: inline-block;
+  font-size: 24px;
+  color: transparent;
+  @each $mode, $color in $level-header-color-map {
+    :host.#{$mode} & {
+      background: linear-gradient($text-normal, $color);
+      background-clip: text;
+    }
+  }
+  @include tablet {
+    font-size: 20px;
+  }
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+//=============================================================================
+//  Wrappers
+//=============================================================================
 
 .wrapper-outer {
   display: flex;
+  justify-content: center;
   width: 100%;
-  gap: 15px
+  gap: 15px;
+  @include tablet {
+    flex-wrap: wrap;
+  }
 }
 
 .wrapper-inner {
   display: flex;
   flex-direction: column;
-  gap: 15px
+  flex-grow: 1;
+  gap: 15px;
 }
+
+//=============================================================================
+//  Buttons
+//=============================================================================
 
 button {
   font-size: 18px;
-  @include ui-block;
-  &.disabled {
-    opacity: .5;
-    pointer-events: none;
+  padding: 10px;
+  border: 2px solid;
+  border-radius: 6px;
+  transition: .2s;
+  cursor: pointer;
+  &.menu {
+    border-color: $border-accent-menu;
+    background: linear-gradient(
+      135deg,
+      $bg-accent-menu-dark,
+      $bg-accent-menu-light,
+      $bg-accent-menu-dark
+    );
+    color: $text-accent-menu;
+  }
+  &.next-level {
+    margin-top: 13px;
+    border-color: $border-accent-success;
+    background: linear-gradient(135deg, $bg-success-dark, $bg-success-light, $bg-success-dark);
+    color: $text-success;
+    &.disabled {
+      filter: grayscale(1) brightness(.5);
+      pointer-events: none;
+    }
+    @include tablet {
+      margin-top: 0;
+    }
+  }
+  @include hover {
+    filter: brightness(1.1);
+  }
+  @include tablet {
+    padding: 6px;
+    flex-grow: 1;
   }
 }
