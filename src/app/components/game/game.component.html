@@ -1,16 +1,16 @@
 <h2>LEVEL {{ level() }}</h2>
 
-@if (levelData(); as data) {
+@if (levelData()) {
   <div class="wrapper-outer">
     @if (isDesktop()) {
-      <ng-template [ngTemplateOutlet]="multiplier" [ngTemplateOutletContext]="{ data }" />
+      <ng-template [ngTemplateOutlet]="multiplier" />
       <ng-template [ngTemplateOutlet]="nextLevelButton" />
     } @else {
       <ng-template [ngTemplateOutlet]="objectives" />
       <ng-template [ngTemplateOutlet]="timer" />
       <ng-template [ngTemplateOutlet]="menuButton" />
       <ng-template [ngTemplateOutlet]="nextLevelButton" />
-      <ng-template [ngTemplateOutlet]="multiplier" [ngTemplateOutletContext]="{ data }" />
+      <ng-template [ngTemplateOutlet]="multiplier" />
     }
   </div>
   <div class="wrapper-outer">
@@ -24,6 +24,16 @@
     }
   </div>
 }
+
+<ng-template #multiplier>
+  <app-multiplier
+    [mode]="mode()"
+    [(operands)]="operands"
+    [activeBlock]="activeBlock()"
+    (calculation)="onCalculation($event)"
+    (reset)="onMultiplierReset()"
+  />
+</ng-template>
 
 <ng-template #objectives>
   <app-objectives
@@ -58,14 +68,4 @@
 
 <ng-template #menuButton>
   <button type="button" class="menu" (click)="toMenu()">Back to Menu</button>
-</ng-template>
-
-<ng-template #multiplier let-data="data">
-  <app-multiplier
-    [mode]="mode()"
-    [(operands)]="operands"
-    [activeBlock]="activeBlock()"
-    (calculation)="onCalculation($event)"
-    (reset)="onMultiplierReset()"
-  />
 </ng-template>
