@@ -77,6 +77,10 @@ export class GameComponent {
     effect(() => { 
       if (this.isInitialCheck) this.loadLevel(this.level());
     });
+    effect(() => {
+      this.level();
+      this.activeBlock.set(null);
+    });
     effect(() => this.resetTimer(this.mode(), this.levelData()));
   }
 
