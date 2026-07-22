@@ -8,13 +8,6 @@ const PROGRESS_KEY: string = 'progress';
 })
 export class ProgressService {
 
-  private defaultProgress(): Record<Mode, number> {
-    return Object.values(Mode).filter(Number).reduce((acc, el) => {
-      acc[el as Mode] = 0;
-      return acc;
-    }, {} as Record<Mode, number>);
-  }
-
   getProgress(): Record<Mode, number> {
     const data: string | null = localStorage.getItem(PROGRESS_KEY);
     if (!data) return this.defaultProgress();
@@ -25,6 +18,13 @@ export class ProgressService {
     const data: Record<Mode, number> = this.getProgress();
     if (value > data[mode]) data[mode] = value;
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+  }
+
+  private defaultProgress(): Record<Mode, number> {
+    return Object.values(Mode).filter(Number).reduce((acc, el) => {
+      acc[el as Mode] = 0;
+      return acc;
+    }, {} as Record<Mode, number>);
   }
 
 }

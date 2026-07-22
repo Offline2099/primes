@@ -15,12 +15,3 @@
     transform: scale(1);
   }
 }
-
-@keyframes grow-vertical {
-  0% {
-    transform: scaleY(0);
-  }
-  100% {
-    transform: scaleY(1);
-  }
-}

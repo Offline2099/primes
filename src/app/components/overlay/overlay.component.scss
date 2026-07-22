@@ -3,25 +3,25 @@
 $bg-map: (
   game-easy: $bg-accent-easy,
   game-normal: $bg-accent-normal,
-  game-hard: $bg-accent-hard,
+  game-hard: $bg-accent-hard
 );
 
 $border-color-map: (
   game-easy: $border-accent-easy,
   game-normal: $border-accent-normal,
-  game-hard: $border-accent-hard,
+  game-hard: $border-accent-hard
 );
 
 $header-color-map: (
   game-easy: $text-accent-easy,
   game-normal: $text-accent-normal,
-  game-hard: $text-accent-hard,
+  game-hard: $text-accent-hard
 );
 
 $mode-text-color-map: (
   game-easy: $text-accent-easy-light,
   game-normal: $text-accent-normal-light,
-  game-hard: $text-accent-hard-light,
+  game-hard: $text-accent-hard-light
 );
 
 :host {

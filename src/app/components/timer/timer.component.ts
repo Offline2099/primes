@@ -1,10 +1,5 @@
-import { Component, input, computed, signal, effect, output, model } from '@angular/core';
-import { Subscription, interval, take } from 'rxjs';
-import { LEVELS } from '../../constants/levels';
+import { Component, input, computed, output } from '@angular/core';
 import { LevelState } from '../../constants/level-state.enum';
-
-const ONE_SEC: number = 1000;
-const TIME_PER_OBJECTIVE_SEC: number = 10;
 
 @Component({
   selector: 'app-timer',

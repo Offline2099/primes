@@ -27,7 +27,9 @@ export class MultiplierComponent {
   operands = model.required<NumberBlock[]>();
   activeBlock = input.required<NumberBlock | null>();
   
-  hasOperands = computed<boolean>(() => this.operands().some(operand => operand.n > 1));
+  hasOperandsGreaterThanOne = computed<boolean>(() => 
+    this.operands().some(operand => operand.n > 1)
+  );
   result!: WritableSignal<NumberBlock>;
 
   frameId: number | null = null;

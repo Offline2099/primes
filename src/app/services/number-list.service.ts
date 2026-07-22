@@ -1,19 +1,13 @@
 import { Injectable } from '@angular/core';
 import { NumberBlock } from '../types/number-block.interface';
 
-const ONE: NumberBlock = {
-  n: 1,
-  isLocked: false,
-  isPrime: false,
-};
-
 @Injectable({
   providedIn: 'root',
 })
 export class NumberListService {
 
   unitBlock(): NumberBlock {
-    return { ...ONE };
+    return { n: 1, isLocked: false, isPrime: false };
   }
 
   generateNumberList(): NumberBlock[] {

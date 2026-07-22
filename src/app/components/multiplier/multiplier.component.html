@@ -23,7 +23,7 @@
           (click)="onOperandClick($index)"
         />
       } @else {
-        @if (hasOperands()) {
+        @if (hasOperandsGreaterThanOne()) {
           <span class="placeholder">1</span>
         }
       }
