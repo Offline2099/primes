@@ -64,11 +64,17 @@ h2 {
 //=============================================================================
 
 button {
-  font-size: 18px;
-  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
   border: 2px solid;
   border-radius: 6px;
+  font-size: 18px;
+  text-shadow: .5px .5px black;
   transition: .2s;
+  animation: fade-in .5s;
   cursor: pointer;
   &.menu {
     border-color: $border-accent-menu;
@@ -78,7 +84,18 @@ button {
       $bg-accent-menu-light,
       $bg-accent-menu-dark
     );
-    color: $text-accent-menu;
+    color: $text-accent-menu-light;
+    .icon {
+      background: linear-gradient(135deg, $text-normal, $text-accent-menu);
+      mask-image: url('../../../../public/icons/menu.svg');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      @include square(20px);
+      @include mobile {
+        @include square(16px);
+      }
+    }
   }
   &.next-level {
     margin-top: 13px;
@@ -92,6 +109,26 @@ button {
     @include tablet {
       margin-top: 0;
     }
+    .icon {
+      background: linear-gradient(135deg, $text-normal, $text-success);
+      mask-image: url('../../../../public/icons/next.svg');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      @include square(22px);
+      @include tablet {
+        @include square(16px);
+      }
+      @include mobile {
+        @include square(14px);
+      }
+    }
+    span {
+      width: min-content;
+      @include tablet {
+        width: unset;
+      }
+    }
   }
   @include hover {
     filter: brightness(1.1);
@@ -99,5 +136,8 @@ button {
   @include tablet {
     padding: 6px;
     flex-grow: 1;
+  }
+  @include mobile {
+    font-size: 16px;
   }
 }

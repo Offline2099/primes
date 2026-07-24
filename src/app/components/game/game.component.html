@@ -6,10 +6,10 @@
       <ng-template [ngTemplateOutlet]="multiplier" />
       <ng-template [ngTemplateOutlet]="nextLevelButton" />
     } @else {
-      <ng-template [ngTemplateOutlet]="objectives" />
-      <ng-template [ngTemplateOutlet]="timer" />
       <ng-template [ngTemplateOutlet]="menuButton" />
       <ng-template [ngTemplateOutlet]="nextLevelButton" />
+      <ng-template [ngTemplateOutlet]="timer" />   
+      <ng-template [ngTemplateOutlet]="objectives" />         
       <ng-template [ngTemplateOutlet]="multiplier" />
     }
   </div>
@@ -62,10 +62,14 @@
     [ngClass]="{ 'disabled': levelState !== LevelState.complete || isLastLevel() }"
     (click)="nextLevel()"
   >
-    Next Level
+    <div class="icon"></div>
+    <span>Next Level</span>
   </button>
 </ng-template>
 
 <ng-template #menuButton>
-  <button type="button" class="menu" (click)="toMenu()">Back to Menu</button>
+  <button type="button" class="menu" (click)="toMenu()">
+    <div class="icon"></div>
+    <span>Back to Menu</span>
+  </button>
 </ng-template>

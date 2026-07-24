@@ -5,6 +5,7 @@
   flex-direction: column;
   flex-grow: 1;
   gap: 5px;
+  animation: fade-in .5s;
   @include ui-panel;
   @include tablet {
     flex-direction: row;
@@ -20,8 +21,10 @@
 .objective {
   color: $text-dark;
   transition: .3s;
+  animation: fade-in .5s;
   @include tablet {
     padding-right: 8px;
+    border: 1px solid $border-dark;
     border-radius: 4px;
     background: radial-gradient($bg-bright, $bg-normal);
   }
