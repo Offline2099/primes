@@ -1,16 +1,12 @@
 @use '../scss' as *;
 
-$footer-height: 120px;
-$footer-transition: 124px;
-$footer-transition-mobile: 96px;
-
 :host {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
   width: 100%;
-  min-height: calc(100vh + $footer-height);
+  min-height: 100vh;
 }
 
 //=============================================================================
@@ -83,11 +79,8 @@ main {
   display: flex;
   flex-grow: 1;
   justify-content: center;
-  padding-bottom: calc($footer-transition + 15px);
+  padding-bottom: 15px;
   @include bg-special($bg-bright, $bg-dark);
-  @include mobile {
-    padding-bottom: calc($footer-transition-mobile + 15px);
-  }
   &:before {
     content: '';
     position: absolute;
@@ -109,61 +102,5 @@ main {
   }
   & > * {
     z-index: 2;
-  }
-}
-
-//=============================================================================
-//  Footer
-//=============================================================================
-
-@mixin footer-bg {
-  @include bg-hexagonal($bg-dark, $bg-normal, 18px);
-  @include mobile {
-    @include bg-hexagonal($bg-dark, $bg-normal, 14px);
-  }
-}
-
-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  position: relative;
-  height: $footer-height;
-  @include footer-bg;
-  &:before {
-    content: '';
-    position: absolute;
-    top: -$footer-transition;
-    left: 0;
-    width: 100%;
-    height: $footer-transition;
-    mask: linear-gradient(transparent, black);
-    @include footer-bg;
-    @include mobile {
-      top: -$footer-transition-mobile;
-      height: $footer-transition-mobile;
-    }
-  }
-  .wrapper {
-    display: flex;
-    margin: auto;
-    padding-bottom: 15px;
-    gap: 15px;
-    a {
-      color: $text-accent-menu;
-      text-decoration: none;
-      transition: .2s;
-      @include hover {
-        color: $text-accent-easy;
-      }
-      @include mobile {
-        font-size: 15px;
-        padding-bottom: 0;
-      }
-    }
-    span {
-      user-select: none;
-    }
   }
 }
