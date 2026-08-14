@@ -10,7 +10,7 @@ import { Mode } from '../../constants/mode.enum';
   },
   imports: [],
   templateUrl: './overlay.component.html',
-  styleUrl: './overlay.component.scss',
+  styleUrl: './overlay.component.scss'
 })
 export class OverlayComponent {
 

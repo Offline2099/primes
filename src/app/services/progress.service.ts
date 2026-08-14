@@ -1,30 +1,29 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { Mode } from '../constants/mode.enum';
 
-const PROGRESS_KEY: string = 'progress';
+const PROGRESS_KEY = 'progress';
+type Progress = Record<Mode, number>;
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class ProgressService {
 
-  getProgress(): Record<Mode, number> {
-    const data: string | null = localStorage.getItem(PROGRESS_KEY);
+  getProgress(): Progress {
+    const data = localStorage.getItem(PROGRESS_KEY);
     if (!data) return this.defaultProgress();
     return JSON.parse(data);
   }
-  
+
   saveProgress(mode: Mode, value: number): void {
-    const data: Record<Mode, number> = this.getProgress();
-    if (value > data[mode]) data[mode] = value;
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+    const progress = this.getProgress();
+    if (value > progress[mode]) progress[mode] = value;
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
   }
 
-  private defaultProgress(): Record<Mode, number> {
-    return Object.values(Mode).filter(Number).reduce((acc, el) => {
-      acc[el as Mode] = 0;
+  private defaultProgress(): Progress {
+    return Object.values(Mode).reduce((acc, mode) => {
+      if (typeof mode === 'number') acc[mode as Mode] = 0;
       return acc;
-    }, {} as Record<Mode, number>);
+    }, {} as Progress);
   }
 
 }

@@ -10,11 +10,11 @@ import { NumberBlock } from '../../types/number-block.interface';
   },
   imports: [],
   templateUrl: './number-block.component.html',
-  styleUrl: './number-block.component.scss',
+  styleUrl: './number-block.component.scss'
 })
 export class NumberBlockComponent {
 
   block = input.required<NumberBlock>();
   isDraggable = input<boolean>(false);
-  
+
 }

@@ -1,13 +1,11 @@
 import {
-  Component, Signal, signal, linkedSignal,
-  input, model, computed, effect, output
+  Component, inject, signal, linkedSignal, input, model, computed, effect, output
 } from '@angular/core';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { Subscription, interval, take, takeWhile } from 'rxjs';
 import { Mode } from '../../constants/mode.enum';
 import { LevelState } from '../../constants/level-state.enum';
 import { LevelData } from '../../types/level-data.interface';
-import { LevelObjective } from '../../types/level-objective.interface';
 import { NumberBlock } from '../../types/number-block.interface';
 import { MultiplierComponent } from '../multiplier/multiplier.component';
 import { ObjectivesComponent } from '../objectives/objectives.component';
@@ -18,9 +16,9 @@ import { NumberListService } from '../../services/number-list.service';
 import { ProgressService } from '../../services/progress.service';
 import { LayoutService } from '../../services/layout.service';
 
-const NO_OBJECTIVE: number = -1;
-const ONE_SECOND: number = 1000;
-const TIME_PER_OBJECTIVE_SEC: number = 10;
+const NO_OBJECTIVE = -1;
+const ONE_SECOND = 1000;
+const TIME_PER_OBJECTIVE_SEC = 10;
 
 @Component({
   selector: 'app-game',
@@ -30,51 +28,47 @@ const TIME_PER_OBJECTIVE_SEC: number = 10;
     '[class.game-hard]': 'mode() === Mode.hard'
   },
   imports: [
-    NgClass, NgTemplateOutlet,
+    NgTemplateOutlet,
     MultiplierComponent, ObjectivesComponent, NumberListComponent, TimerComponent
   ],
   templateUrl: './game.component.html',
-  styleUrl: './game.component.scss',
+  styleUrl: './game.component.scss'
 })
 export class GameComponent {
 
   readonly Mode = Mode;
   readonly LevelState = LevelState;
 
+  private levelService = inject(LevelService);
+  private numberListService = inject(NumberListService);
+  private progressService = inject(ProgressService);
+  private layout = inject(LayoutService);
+
   mode = input.required<Mode>();
   level = model.required<number>();
 
-  numberList: NumberBlock[];
-  isInitialCheck: boolean = true;
+  numberList = this.numberListService.generateNumberList();
+  isInitialCheck = true;
   levelState = LevelState.running;
 
-  isLastLevel = computed<boolean>(() => this.levelService.isLastLevel(this.level()));
-  levelData = computed<LevelData | null>(() => this.levelService.getLevelData(this.level()));
-  levelObjectives = linkedSignal<LevelObjective[]>(() => 
-    this.levelService.getLevelObjectives(this.levelData())
-  );
-  currentObjectiveIndex: number = 0;
+  isLastLevel = computed(() => this.levelService.isLastLevel(this.level()));
+  levelData = computed(() => this.levelService.getLevelData(this.level()));
+  levelObjectives = linkedSignal(() => this.levelService.getLevelObjectives(this.levelData()));
+  currentObjectiveIndex = 0;
 
-  operands = linkedSignal<NumberBlock[]>(() => this.defaultOperands(this.levelData()));
+  operands = linkedSignal(() => this.defaultOperands(this.levelData()));
   activeBlock = signal<NumberBlock | null>(null);
 
-  currentTimeSec= signal<number>(0);
+  currentTimeSec = signal(0);
   timer: Subscription | null = null;
 
-  isDesktop: Signal<boolean>;
+  isDesktop = this.layout.isDesktop;
 
   menu = output<void>();
   victory = output<void>();
 
-  constructor(
-    private levelService: LevelService,
-    private numberListService: NumberListService,
-    private progressService: ProgressService,
-    private layout: LayoutService
-  ) {
-    this.numberList = this.numberListService.generateNumberList();
-    this.isDesktop = this.layout.isDesktop;
-    effect(() => { 
+  constructor() {
+    effect(() => {
       if (this.isInitialCheck) this.loadLevel(this.level());
     });
     effect(() => {
@@ -95,15 +89,16 @@ export class GameComponent {
 
   reachObjective(producedNumber: number): void {
     this.levelObjectives.update(objectives =>
-      objectives.map(objective =>
-        objective.n === producedNumber ? { ...objective, isReached: true } : objective,
-      ),
+      objectives.map(objective => objective.n === producedNumber
+        ? { ...objective, isReached: true }
+        : objective
+      )
     );
   }
 
   resetObjectives(): void {
     this.levelObjectives.update(objectives =>
-      objectives.map(objective => ({ ...objective, isReached: false })),
+      objectives.map(objective => ({ ...objective, isReached: false }))
     );
   }
 
@@ -152,7 +147,7 @@ export class GameComponent {
       this.timer = null;
       return;
     }
-    const totalSeconds: number = TIME_PER_OBJECTIVE_SEC * levelData.objectives.length;
+    const totalSeconds = TIME_PER_OBJECTIVE_SEC * levelData.objectives.length;
     this.currentTimeSec.set(totalSeconds);
     this.timer?.unsubscribe();
     this.timer = interval(ONE_SECOND)

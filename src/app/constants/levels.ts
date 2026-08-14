@@ -48,7 +48,7 @@ export const LEVELS: LevelData[] = [
   },
   {
     numberOfOperands: 6,
-    newPrimes: [37,	41,	43,	47,	53,	59,	61,	67,	71, 73,	79,	83,	89,	97],
+    newPrimes: [37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97],
     objectives: [32, 48, 64, 72, 74, 80, 82, 86, 94, 96]
   }
 ];

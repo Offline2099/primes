@@ -1,4 +1,4 @@
-import { Component, Signal, input, model, effect, untracked } from '@angular/core';
+import { Component, inject, input, model, effect, untracked } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { NumberBlock } from '../../types/number-block.interface';
 import { NumberBlockComponent } from '../number-block/number-block.component';
@@ -8,17 +8,18 @@ import { LayoutService } from '../../services/layout.service';
   selector: 'app-number-list',
   imports: [NgClass, NumberBlockComponent],
   templateUrl: './number-list.component.html',
-  styleUrl: './number-list.component.scss',
+  styleUrl: './number-list.component.scss'
 })
 export class NumberListComponent {
+
+  private layout = inject(LayoutService);
 
   list = input.required<NumberBlock[]>();
   activeBlock = model.required<NumberBlock | null>();
 
-  isFinePointer: Signal<boolean>;
+  isFinePointer = this.layout.isFinePointer;
 
-  constructor(private layout: LayoutService) {
-    this.isFinePointer = this.layout.isFinePointer;
+  constructor() {
     effect(() => {
       this.isFinePointer();
       untracked(() => {
@@ -39,5 +40,5 @@ export class NumberListComponent {
     if (this.isFinePointer() || !block.isPrime) return;
     this.activeBlock.set(block);
   }
-  
+
 }

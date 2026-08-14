@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { NumberBlock } from '../types/number-block.interface';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class NumberListService {
 
   unitBlock(): NumberBlock {
@@ -24,19 +22,21 @@ export class NumberListService {
   }
 
   unlockNumbers(list: NumberBlock[], numbers: number[]): NumberBlock[] {
-    return list.map((block, index) =>
-      numbers.includes(index + 1) ? { ...block, isLocked: false } : block
-    );
+    return this.setLockState(list, numbers, false);
   }
 
   lockNumbers(list: NumberBlock[], numbers: number[]): NumberBlock[] {
-    return list.map((block, index) =>
-      numbers.includes(index + 1) ? { ...block, isLocked: true } : block
-    );
+    return this.setLockState(list, numbers, true);
   }
 
   private isOnList(list: NumberBlock[], n: number): boolean {
     return n > 0 && n <= list.length;
+  }
+
+  private setLockState(list: NumberBlock[], numbers: number[], state: boolean): NumberBlock[] {
+    return list.map((block, index) =>
+      numbers.includes(index + 1) ? { ...block, isLocked: state } : block
+    );
   }
 
   private isPrime(n: number): boolean {

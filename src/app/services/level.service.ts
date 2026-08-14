@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { LEVELS } from '../constants/levels';
 import { LevelData } from '../types/level-data.interface';
 import { LevelObjective } from '../types/level-objective.interface';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class LevelService {
 
   levelExists(level: number): boolean {

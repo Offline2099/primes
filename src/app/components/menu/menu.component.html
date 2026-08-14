@@ -1,4 +1,4 @@
-@for (option of options; track option.mode) {
+@for (option of MENU_OPTIONS; track option.mode) {
   <div
     class="option-container"
     [ngClass]="{
@@ -22,7 +22,7 @@
           <button
             type="button"
             class="level-button"
-            [ngClass]="{ 'button-disabled': $index > currentProgress[option.mode] }"
+            [class.button-disabled]="$index > currentProgress[option.mode]"
             (click)="playLevel(option.mode, $index + 1)"
           >
             <span>{{ $index + 1 }}</span>

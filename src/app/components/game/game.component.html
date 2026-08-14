@@ -8,8 +8,8 @@
     } @else {
       <ng-template [ngTemplateOutlet]="menuButton" />
       <ng-template [ngTemplateOutlet]="nextLevelButton" />
-      <ng-template [ngTemplateOutlet]="timer" />   
-      <ng-template [ngTemplateOutlet]="objectives" />         
+      <ng-template [ngTemplateOutlet]="timer" />
+      <ng-template [ngTemplateOutlet]="objectives" />
       <ng-template [ngTemplateOutlet]="multiplier" />
     }
   </div>
@@ -59,7 +59,7 @@
   <button
     type="button"
     class="next-level"
-    [ngClass]="{ 'disabled': levelState !== LevelState.complete || isLastLevel() }"
+    [class.disabled]="levelState !== LevelState.complete || isLastLevel()"
     (click)="nextLevel()"
   >
     <div class="icon"></div>

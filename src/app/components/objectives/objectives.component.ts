@@ -1,4 +1,4 @@
-import { Component, Signal, input, computed } from '@angular/core';
+import { Component, inject, input, computed } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { Mode } from '../../constants/mode.enum';
 import { LevelState } from '../../constants/level-state.enum';
@@ -15,24 +15,22 @@ import { LayoutService } from '../../services/layout.service';
   },
   imports: [NgClass],
   templateUrl: './objectives.component.html',
-  styleUrl: './objectives.component.scss',
+  styleUrl: './objectives.component.scss'
 })
 export class ObjectivesComponent {
 
   readonly Mode = Mode;
   readonly LevelState = LevelState;
 
+  private layout = inject(LayoutService);
+
   mode = input.required<Mode>();
   levelState = input.required<LevelState>();
   objectives = input.required<LevelObjective[]>();
   currentObjectiveIndex = input.required<number>();
 
-  currentNumber = computed<number>(() => this.objectives()[this.currentObjectiveIndex()]?.n || 0);
+  currentNumber = computed(() => this.objectives()[this.currentObjectiveIndex()]?.n || 0);
 
-  isDesktop: Signal<boolean>;
+  isDesktop = this.layout.isDesktop;
 
-  constructor(private layout: LayoutService) {
-    this.isDesktop = this.layout.isDesktop;
-  }
-  
 }

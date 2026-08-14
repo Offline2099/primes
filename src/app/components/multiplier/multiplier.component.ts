@@ -1,12 +1,9 @@
-import { 
-  Component, Signal, WritableSignal, signal, effect,
-  input, model, computed, output
-} from '@angular/core';
+import { Component, inject, input, model, computed, linkedSignal, output } from '@angular/core';
 import { Mode } from '../../constants/mode.enum';
 import { NumberBlock } from '../../types/number-block.interface';
 import { NumberBlockComponent } from '../number-block/number-block.component';
-import { LayoutService } from '../../services/layout.service';
 import { NumberListService } from '../../services/number-list.service';
+import { LayoutService } from '../../services/layout.service';
 
 @Component({
   selector: 'app-multiplier',
@@ -17,35 +14,27 @@ import { NumberListService } from '../../services/number-list.service';
   },
   imports: [NumberBlockComponent],
   templateUrl: './multiplier.component.html',
-  styleUrl: './multiplier.component.scss',
+  styleUrl: './multiplier.component.scss'
 })
 export class MultiplierComponent {
+
+  private numberListService = inject(NumberListService);
+  private layout = inject(LayoutService);
 
   readonly Mode = Mode;
 
   mode = input.required<Mode>();
   operands = model.required<NumberBlock[]>();
   activeBlock = input.required<NumberBlock | null>();
-  
-  hasOperandsGreaterThanOne = computed<boolean>(() => 
-    this.operands().some(operand => operand.n > 1)
-  );
-  result!: WritableSignal<NumberBlock>;
+
+  hasOperandsGreaterThanOne = computed(() => this.operands().some(operand => operand.n > 1));
+  result = linkedSignal(() => this.calculateResult(this.operands()));
 
   frameId: number | null = null;
-  isFinePointer: Signal<boolean>;
+  isFinePointer = this.layout.isFinePointer;
 
   calculation = output<number>();
   reset = output<void>();
-
-  constructor(
-    private layout: LayoutService,
-    private numberListService: NumberListService
-  ) {
-    this.isFinePointer = this.layout.isFinePointer;
-    this.result = signal(this.numberListService.unitBlock());
-    effect(() => this.calculateResult(this.operands()));
-  }
 
   onDragOver(e: Event): void {
     if (this.activeBlock()) e.preventDefault();
@@ -61,7 +50,7 @@ export class MultiplierComponent {
   }
 
   updateOperand(index: number, block?: NumberBlock): void {
-    if (this.frameId != null) cancelAnimationFrame(this.frameId);
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId);
     this.result.set(this.numberListService.unitBlock());
     this.operands()[index] = this.numberListService.unitBlock();
     this.frameId = requestAnimationFrame(() => {
@@ -74,10 +63,14 @@ export class MultiplierComponent {
     });
   }
 
-  calculateResult(operands: NumberBlock[]): void {
-    const result: number = operands.reduce((acc, block) => acc * block.n, 1);
-    this.calculation.emit(result);
-    this.result.set({ n: result, isLocked: false, isPrime: false });
+  calculateResult(operands: NumberBlock[]): NumberBlock {
+    const result = operands.reduce((acc, block) => acc * block.n, 1);
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId);
+    this.frameId = requestAnimationFrame(() => {
+      this.calculation.emit(result);
+      this.frameId = null;
+    });
+    return { n: result, isLocked: false, isPrime: false };
   }
 
   onOperandClick(index: number): void {
@@ -89,7 +82,7 @@ export class MultiplierComponent {
   }
 
   ngOnDestroy(): void {
-    if (this.frameId != null) cancelAnimationFrame(this.frameId);
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId);
   }
 
 }

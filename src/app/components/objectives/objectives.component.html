@@ -6,26 +6,24 @@
   <div
     class="objective"
     [ngClass]="{
-      current: mode() === Mode.easy || objective.n === currentNumber(),
-      reached: objective.isReached,
+      'current': mode() === Mode.easy || objective.n === currentNumber(),
+      'reached': objective.isReached
     }"
   >
     <span class="status">
-      @if (!objective.isReached && (mode() === Mode.easy || objective.n !== currentNumber())) {
-        <span>&bull;</span>
-      }
-      @if (mode() !== Mode.easy && objective.n === currentNumber()) {
-        <span>&#10132;</span>
-      }
       @if (objective.isReached) {
-        <span class="check-mark">&#10004;</span>
+        <span>&#10004;</span>
+      } @else if (mode() !== Mode.easy && objective.n === currentNumber()) {
+        <span>&#10132;</span>
+      } @else {
+        <span>&bull;</span>
       }
     </span>
     <span>
       @if (isDesktop()) {
         <ng-container>Produce number </ng-container>
       }
-      <ng-container>{{ objective.n }}</ng-container>
+      {{ objective.n }}
     </span>
   </div>
 }
